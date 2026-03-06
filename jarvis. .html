@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS - Voice Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="glitch" data-text="JARVIS">JARVIS</h1>
+            <p class="subtitle">Just A Rather Very Intelligent System</p>
+        </header>
+
+        <!-- Main Interface -->
+        <main>
+            <!-- Circle Animation -->
+            <div class="circle-container">
+                <div class="circle" id="voiceCircle">
+                    <div class="inner-circle"></div>
+                    <div class="pulse-ring"></div>
+                </div>
+            </div>
+
+            <!-- Status Display -->
+            <div class="status-container">
+                <div class="status" id="status">System Ready</div>
+                <div class="status-indicator" id="statusIndicator"></div>
+            </div>
+
+            <!-- Voice Visualization -->
+            <div class="visualizer" id="visualizer">
+                <canvas id="audioVisualizer"></canvas>
+            </div>
+
+            <!-- Transcript Display -->
+            <div class="transcript-container">
+                <div class="transcript-label">You said:</div>
+                <div class="transcript" id="userTranscript">-</div>
+                <div class="transcript-label">JARVIS says:</div>
+                <div class="transcript" id="jarvisResponse">Listening...</div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button class="control-btn" id="startBtn">
+                    <span class="btn-icon">🎤</span>
+                    <span class="btn-text">Start Listening</span>
+                </button>
+                <button class="control-btn" id="stopBtn" disabled>
+                    <span class="btn-icon">⏹️</span>
+                    <span class="btn-text">Stop</span>
+                </button>
+                <button class="control-btn" id="settingsBtn">
+                    <span class="btn-icon">⚙️</span>
+                    <span class="btn-text">Settings</span>
+                </button>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-chip" data-action="time">What time is it?</button>
+                <button class="action-chip" data-action="date">Today's date</button>
+                <button class="action-chip" data-action="weather">Weather</button>
+                <button class="action-chip" data-action="joke">Tell a joke</button>
+                <button class="action-chip" data-action="news">Latest news</button>
+            </div>
+
+            <!-- Response History -->
+            <div class="history-container">
+                <h3>Conversation History</h3>
+                <div class="history-list" id="historyList"></div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <span class="close-btn" id="closeModal">&times;</span>
+                <h2>Settings</h2>
+                
+                <div class="settings-group">
+                    <h3>Voice Settings</h3>
+                    <label>
+                        Voice Speed:
+                        <input type="range" id="voiceSpeed" min="0.5" max="2" step="0.1" value="1">
+                    </label>
+                    <label>
+                        Voice Pitch:
+                        <input type="range" id="voicePitch" min="0.5" max="2" step="0.1" value="1">
+                    </label>
+                    <label>
+                        Select Voice:
+                        <select id="voiceSelect"></select>
+                    </label>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Recognition Settings</h3>
+                    <label>
+                        Language:
+                        <select id="languageSelect">
+                            <option value="en-US">English (US)</option>
+                            <option value="en-GB">English (UK)</option>
+                            <option value="es-ES">Spanish</option>
+                            <option value="fr-FR">French</option>
+                            <option value="de-DE">German</option>
+                            <option value="ja-JP">Japanese</option>
+                        </select>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="continuousListen"> Continuous Listening
+                    </label>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Appearance</h3>
+                    <label>
+                        <input type="checkbox" id="darkMode" checked> Dark Mode
+                    </label>
+                    <label>
+                        <input type="checkbox" id="animations" checked> Enable Animations
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
